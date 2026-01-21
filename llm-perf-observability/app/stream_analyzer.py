@@ -13,13 +13,16 @@ Use ONLY the numbers provided.
 Do NOT guess infrastructure causes.
 Assume SLA = 2000 ms.
 
-Generate 3–4 short bullet insights using only measurable facts.
+Generate EXACTLY 4 short bullet insights using only measurable facts.
+Each insight must be on a NEW LINE.
+Do NOT use bullet points or numbering - just plain sentences.
+Do NOT use markdown.
 
 Columns: {columns}
 Rows: {rows[:15]}
 Question: {question}
 
-Return plain sentences only. Each sentence should end with a period.
+Return exactly 4 lines.
 """
 
     try:
@@ -45,31 +48,30 @@ Return plain sentences only. Each sentence should end with a period.
 
                 buffer += token
 
-                # Yield complete sentences (ending with . ! ?)
-                while True:
-                    # Find the next sentence ending
-                    dot_idx = buffer.find(".")
-                    exclaim_idx = buffer.find("!")
-                    question_idx = buffer.find("?")
-                    
-                    # Get the earliest sentence ending
-                    indices = [i for i in [dot_idx, exclaim_idx, question_idx] if i != -1]
-                    if not indices:
-                        break
-                    
-                    end_idx = min(indices)
-                    sentence = buffer[:end_idx + 1].strip()
-                    buffer = buffer[end_idx + 1:].strip()
-                    
-                    if sentence:
-                        # Remove bullet points and extra formatting - more aggressive
-                        sentence = sentence.lstrip()
-                        # Remove various bullet characters including •
-                        while sentence and sentence[0] in '•-*· ◦ ▪●':
-                            sentence = sentence[1:].lstrip()
-                        sentence = sentence.strip()
-                        if sentence:
-                            yield sentence + "\n"
+                # Process buffer for newlines
+                while "\n" in buffer:
+                    newline_idx = buffer.find("\n")
+                    content = buffer[:newline_idx].strip()
+                    buffer = buffer[newline_idx + 1:]
+
+                    if content:
+                        # Clean up any potential list markers the LLM might still generate
+                        content = content.lstrip()
+                        while content and (content[0] in '•-*· ◦ ▪●' or (content[0].isdigit() and len(content) > 1 and content[1] in '. ')):
+                            if content[0].isdigit():
+                                # potential "1." or "1 "
+                                ptr = 0
+                                while ptr < len(content) and content[ptr].isdigit():
+                                    ptr += 1
+                                if ptr < len(content) and content[ptr] in '. ':
+                                    content = content[ptr+1:].lstrip()
+                                else:
+                                    break
+                            else:
+                                content = content[1:].lstrip()
+                        
+                        if content:
+                            yield content + "\n"
                             time.sleep(0.1)
 
             except json.JSONDecodeError:
@@ -78,15 +80,25 @@ Return plain sentences only. Each sentence should end with a period.
                 print(f"Error processing token: {e}")
                 continue
         
-        # Yield any remaining content
+        # Yield any remaining content if it looks like a sentence
         if buffer.strip():
-            sentence = buffer.strip().lstrip()
-            # Remove various bullet characters including •
-            while sentence and sentence[0] in '•-*· ◦ ▪●':
-                sentence = sentence[1:].lstrip()
-            sentence = sentence.strip()
-            if sentence:
-                yield sentence + "\n"
+            content = buffer.strip()
+            # Same cleanup
+            content = content.lstrip()
+            while content and (content[0] in '•-*· ◦ ▪●' or (content[0].isdigit() and len(content) > 1 and content[1] in '. ')):
+                 if content[0].isdigit():
+                    ptr = 0
+                    while ptr < len(content) and content[ptr].isdigit():
+                        ptr += 1
+                    if ptr < len(content) and content[ptr] in '. ':
+                        content = content[ptr+1:].lstrip()
+                    else:
+                        break
+                 else:
+                    content = content[1:].lstrip()
+            
+            if content:
+                yield content + "\n"
     
     except requests.exceptions.RequestException as e:
         yield f"Error: Unable to connect to Ollama. {str(e)}"

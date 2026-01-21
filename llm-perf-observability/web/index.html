@@ -1,57 +1,62 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <title>AI Performance Copilot</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    body { font-family: Arial; background:#f2f4f7; margin:0; }
+    body {
+      font-family: Arial;
+      background: #f2f4f7;
+      margin: 0;
+    }
 
-  .analysis-box {
-    margin-top: 30px;
-    background: linear-gradient(135deg, #eff6ff 0%, #f0fdff 100%);
-    padding: 25px;
-    border-radius: 12px;
-    border-left: 5px solid #3b82f6;
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
-  }
+    .analysis-box {
+      margin-top: 30px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdff 100%);
+      padding: 25px;
+      border-radius: 12px;
+      border-left: 5px solid #3b82f6;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+    }
 
-  .analysis-box h3 {
-    margin: 0 0 20px 0;
-    color: #1e40af;
-    font-size: 18px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+    .analysis-box h3 {
+      margin: 0 0 20px 0;
+      color: #1e40af;
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-  .analysis-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
+    .analysis-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
 
-  .analysis-list li {
-    margin-bottom: 16px;
-    padding-left: 28px;
-    position: relative;
-    line-height: 1.6;
-    color: #1f2937;
-    font-size: 14px;
-  }
+    .analysis-list li {
+      margin-bottom: 16px;
+      padding-left: 28px;
+      position: relative;
+      line-height: 1.6;
+      color: #1f2937;
+      font-size: 14px;
+    }
 
-  .analysis-list li:before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    color: #10b981;
-    font-weight: bold;
-    font-size: 16px;
-  }
+    .analysis-list li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #10b981;
+      font-weight: bold;
+      font-size: 16px;
+    }
 
-  .analysis-list li:last-child {
-    margin-bottom: 0;
-  }
+    .analysis-list li:last-child {
+      margin-bottom: 0;
+    }
 
 
     #sidePanel {
@@ -72,7 +77,10 @@
       left: 0;
     }
 
-    #sidePanel h3 { margin-top:0; color: #fbbf24; }
+    #sidePanel h3 {
+      margin-top: 0;
+      color: #fbbf24;
+    }
 
     #sidePanel details {
       color: #e0e7ff;
@@ -99,7 +107,9 @@
       font-size: 14px;
     }
 
-    #sidePanel p:hover { text-decoration: underline; }
+    #sidePanel p:hover {
+      text-decoration: underline;
+    }
 
     #box {
       margin-left: 30px;
@@ -152,12 +162,46 @@
       color: #fcd34d;
     }
 
-    input { width: 60%; padding:12px; border: 2px solid #e5e7eb; border-radius: 6px; font-size: 14px; }
-    select { padding:12px 20px; margin-left:10px; border: none; border-radius: 6px; background: #8b5cf6; color: white; cursor: pointer; font-size: 14px; font-weight: bold; }
-    select:hover { background: #7c3aed; }
-    button { padding:12px 20px; margin-left:10px; border: none; border-radius: 6px; background: #3b82f6; color: white; cursor: pointer; font-size: 14px; font-weight: bold; }
-    button:hover { background: #2563eb; }
-    
+    input {
+      width: 60%;
+      padding: 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    select {
+      padding: 12px 20px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #8b5cf6;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    select:hover {
+      background: #7c3aed;
+    }
+
+    button {
+      padding: 12px 20px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #3b82f6;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
     #output {
       margin-top: 30px;
       overflow-x: auto;
@@ -166,23 +210,23 @@
       min-width: 0;
       padding-right: 20px;
     }
-    
+
     #analysisContainer {
       flex: 0 0 380px;
       padding-top: 0;
       height: fit-content;
     }
-    
+
     .results-wrapper {
       display: flex;
       gap: 20px;
       align-items: flex-start;
       margin-bottom: 30px;
     }
-    
-    table { 
-      width: 100%; 
-      border-collapse: collapse; 
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
       margin-top: 0;
       border-radius: 8px;
       overflow: hidden;
@@ -190,23 +234,28 @@
       border: 2px solid #3b82f6;
       table-layout: fixed;
     }
-    th, td { 
+
+    th,
+    td {
       border: none;
       padding: 14px;
       text-align: left;
     }
-    th { 
+
+    th {
       background: #3b82f6;
       color: white;
       font-weight: 600;
     }
+
     tr:nth-child(even) {
       background: #f9fafb;
     }
+
     tr:hover {
       background: #eff6ff;
     }
-    
+
     #chartContainer {
       margin-top: 30px;
       background: white;
@@ -214,313 +263,318 @@
       padding: 20px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
-    
+
     #chart {
       max-height: 450px;
       max-width: 100%;
     }
   </style>
 </head>
+
 <body>
 
-<div id="sidePanel">
-  <div style="display: flex; justify-content: space-between; align-items: center;">
-    <h3 style="margin: 0;">📚 Question Library</h3>
-    <button id="closeBtn" onclick="closePanel()">&times;</button>
-  </div>
-
-  <details open>
-    <summary>🔥 Latest Run Intelligence</summary>
-    <p onclick="fill('Give me last run details')">Give me last run details</p>
-    <p onclick="fill('Show top 10 slow APIs in last run')">Show top 10 slow APIs in last run</p>
-    <p onclick="fill('Which APIs have highest p95 in last run')">Which APIs have highest p95 in last run</p>
-    <p onclick="fill('Show error percentage for last run')">Show error percentage for last run</p>
-    <p onclick="fill('Show throughput for last run')">Show throughput for last run</p>
-  </details>
-
-  <details>
-    <summary>📊 Comparison & Trend</summary>
-    <p onclick="fill('Compare p90 for last 2 runs')">Compare p90 for last 2 runs</p>
-    <p onclick="fill('Compare throughput for last 2 runs')">Compare throughput for last 2 runs</p>
-    <p onclick="fill('Compare error percentage for last 2 runs')">Compare error percentage for last 2 runs</p>
-    <p onclick="fill('Which APIs got slower in last run')">Which APIs got slower in last run</p>
-    <p onclick="fill('Which APIs improved in last run')">Which APIs improved in last run</p>
-  </details>
-
-  <details>
-    <summary>⚠️ Bottleneck & Risk</summary>
-    <p onclick="fill('Which APIs are risky in last run')">Which APIs are risky in last run</p>
-    <p onclick="fill('Show APIs with p99 above 3 seconds')">Show APIs with p99 above 3 seconds</p>
-    <p onclick="fill('Find saturation point in last run')">Find saturation point in last run</p>
-    <p onclick="fill('Which APIs may break first')">Which APIs may break first</p>
-    <p onclick="fill('Which APIs need optimization')">Which APIs need optimization</p>
-  </details>
-
-  <details>
-    <summary>📈 Capacity & SLA</summary>
-    <p onclick="fill('Show APIs violating SLA')">Show APIs violating SLA</p>
-    <p onclick="fill('Which APIs exceed 2 seconds SLA')">Which APIs exceed 2 seconds SLA</p>
-    <p onclick="fill('What is max response time in last run')">What is max response time in last run</p>
-    <p onclick="fill('What is average response time in last run')">What is average response time in last run</p>
-    <p onclick="fill('Which APIs have low throughput')">Which APIs have low throughput</p>
-  </details>
-
-  <details>
-    <summary>🧠 Smart Insights</summary>
-    <p onclick="fill('Is the system production ready')">Is the system production ready</p>
-    <p onclick="fill('Where is the bottleneck')">Where is the bottleneck</p>
-    <p onclick="fill('What should we fix first')">What should we fix first</p>
-    <p onclick="fill('What is the biggest performance risk')">What is the biggest performance risk</p>
-    <p onclick="fill('Summarize last run health')">Summarize last run health</p>
-  </details>
-</div>
-
-<div id="box">
-  <h2>🚀 AI Performance Copilot</h2>
-  <div id="questionContainer">
-    <input id="q" placeholder="Ask your performance question..." />
-    
-    <select id="chartType">
-      <option value="auto">Auto</option>
-      <option value="bar">Bar</option>
-      <option value="line">Line</option>
-      <option value="pie">Pie</option>
-      <option value="doughnut">Doughnut</option>
-    </select>
-
-    <button onclick="ask()">Ask</button>
-    <button onclick="clearData()" style="background: #f97316; margin-left: 10px;">Clear</button>
-  </div>
-
-<div class="results-wrapper">
-  <div id="output"></div>
-
-  <div id="analysisContainer" style="display:none;">
-    <div class="analysis-box">
-      <h3>💡 AI Analysis:</h3>
-      <ul id="analysis" class="analysis-list"></ul>
+  <div id="sidePanel">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h3 style="margin: 0;">📚 Question Library</h3>
+      <button id="closeBtn" onclick="closePanel()">&times;</button>
     </div>
+
+    <details open>
+      <summary>🔥 Latest Run Intelligence</summary>
+      <p onclick="fill('Give me last run details')">Give me last run details</p>
+      <p onclick="fill('Show top 10 slow APIs in last run')">Show top 10 slow APIs in last run</p>
+      <p onclick="fill('Which APIs have highest p95 in last run')">Which APIs have highest p95 in last run</p>
+      <p onclick="fill('Show error percentage for last run')">Show error percentage for last run</p>
+      <p onclick="fill('Show throughput for last run')">Show throughput for last run</p>
+    </details>
+
+    <details>
+      <summary>📊 Comparison & Trend</summary>
+      <p onclick="fill('Compare p90 for last 2 runs')">Compare p90 for last 2 runs</p>
+      <p onclick="fill('Compare throughput for last 2 runs')">Compare throughput for last 2 runs</p>
+      <p onclick="fill('Compare error percentage for last 2 runs')">Compare error percentage for last 2 runs</p>
+      <p onclick="fill('Which APIs got slower in last run')">Which APIs got slower in last run</p>
+      <p onclick="fill('Which APIs improved in last run')">Which APIs improved in last run</p>
+    </details>
+
+    <details>
+      <summary>⚠️ Bottleneck & Risk</summary>
+      <p onclick="fill('Which APIs are risky in last run')">Which APIs are risky in last run</p>
+      <p onclick="fill('Show APIs with p99 above 3 seconds')">Show APIs with p99 above 3 seconds</p>
+      <p onclick="fill('Find saturation point in last run')">Find saturation point in last run</p>
+      <p onclick="fill('Which APIs may break first')">Which APIs may break first</p>
+      <p onclick="fill('Which APIs need optimization')">Which APIs need optimization</p>
+    </details>
+
+    <details>
+      <summary>📈 Capacity & SLA</summary>
+      <p onclick="fill('Show APIs violating SLA')">Show APIs violating SLA</p>
+      <p onclick="fill('Which APIs exceed 2 seconds SLA')">Which APIs exceed 2 seconds SLA</p>
+      <p onclick="fill('What is max response time in last run')">What is max response time in last run</p>
+      <p onclick="fill('What is average response time in last run')">What is average response time in last run</p>
+      <p onclick="fill('Which APIs have low throughput')">Which APIs have low throughput</p>
+    </details>
+
+    <details>
+      <summary>🧠 Smart Insights</summary>
+      <p onclick="fill('Is the system production ready')">Is the system production ready</p>
+      <p onclick="fill('Where is the bottleneck')">Where is the bottleneck</p>
+      <p onclick="fill('What should we fix first')">What should we fix first</p>
+      <p onclick="fill('What is the biggest performance risk')">What is the biggest performance risk</p>
+      <p onclick="fill('Summarize last run health')">Summarize last run health</p>
+    </details>
   </div>
-</div>
 
-<div id="chartContainer">
-  <canvas id="chart"></canvas>
-</div>
+  <div id="box">
+    <h2>🚀 AI Performance Copilot</h2>
+    <div id="questionContainer">
+      <input id="q" placeholder="Ask your performance question..." />
 
-</div>
+      <select id="chartType">
+        <option value="auto">Auto</option>
+        <option value="bar">Bar</option>
+        <option value="line">Line</option>
+        <option value="pie">Pie</option>
+        <option value="doughnut">Doughnut</option>
+      </select>
 
-<script>
-let chart = null;
+      <button onclick="ask()">Ask</button>
+      <button onclick="clearData()" style="background: #f97316; margin-left: 10px;">Clear</button>
+    </div>
 
-let autoCloseTimer = null;
+    <div class="results-wrapper">
+      <div id="output"></div>
 
-function closePanel() {
-  const sidePanel = document.getElementById("sidePanel");
-  const box = document.getElementById("box");
-  if (autoCloseTimer) {
-    clearTimeout(autoCloseTimer);
-    autoCloseTimer = null;
-  }
-  sidePanel.classList.remove("visible");
-  box.classList.remove("panel-open");
-}
+      <div id="analysisContainer" style="display:none;">
+        <div class="analysis-box">
+          <h3>💡 AI Analysis:</h3>
+          <ul id="analysis" class="analysis-list"></ul>
+        </div>
+      </div>
+    </div>
 
-document.addEventListener("DOMContentLoaded", () => {
-  const sidePanel = document.getElementById("sidePanel");
-  const box = document.getElementById("box");
+    <div id="chartContainer">
+      <canvas id="chart"></canvas>
+    </div>
 
-  // Track mouse position to detect when it touches the left edge
-  document.addEventListener("mousemove", (e) => {
-    if (e.clientX < 30) {
-      // Mouse is within 30px of left edge, show panel
-      sidePanel.classList.add("visible");
-      box.classList.add("panel-open");
-      // Clear any pending auto-close timer
+  </div>
+
+  <script>
+    let chart = null;
+
+    let autoCloseTimer = null;
+
+    function closePanel() {
+      const sidePanel = document.getElementById("sidePanel");
+      const box = document.getElementById("box");
       if (autoCloseTimer) {
         clearTimeout(autoCloseTimer);
         autoCloseTimer = null;
       }
-    }
-  });
-
-  // Set timer to auto-close after 2 minutes when mouse leaves
-  sidePanel.addEventListener("mouseleave", () => {
-    if (autoCloseTimer) {
-      clearTimeout(autoCloseTimer);
-    }
-    autoCloseTimer = setTimeout(() => {
       sidePanel.classList.remove("visible");
       box.classList.remove("panel-open");
-      autoCloseTimer = null;
-    }, 120000); // 2 minutes
-  });
-});
+    }
 
-function startStreamingAnalysis(res){
-  fetch("http://127.0.0.1:8000/analyze", {
-    method: "POST",
-    headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({
-      rows: res.data,
-      question: document.getElementById("q").value
-    })
+    document.addEventListener("DOMContentLoaded", () => {
+      const sidePanel = document.getElementById("sidePanel");
+      const box = document.getElementById("box");
 
-  }).then(r => {
-    const reader = r.body.getReader();
-    const decoder = new TextDecoder();
-    const analysisList = document.getElementById("analysis");
-    const analysisContainer = document.getElementById("analysisContainer");
-    
-    analysisList.innerHTML = "";
-    analysisContainer.style.display = "block";
-
-    let buffer = "";
-
-    function read(){
-      reader.read().then(({done, value}) => {
-        if(done) {
-          // Add any remaining content in buffer as final item
-          if(buffer.trim()) {
-            const li = document.createElement("li");
-            li.textContent = buffer.trim();
-            analysisList.appendChild(li);
+      // Track mouse position to detect when it touches the left edge
+      document.addEventListener("mousemove", (e) => {
+        if (e.clientX < 30) {
+          // Mouse is within 30px of left edge, show panel
+          sidePanel.classList.add("visible");
+          box.classList.add("panel-open");
+          // Clear any pending auto-close timer
+          if (autoCloseTimer) {
+            clearTimeout(autoCloseTimer);
+            autoCloseTimer = null;
           }
-          return;
         }
-        
-        // Decode and add to buffer
-        buffer += decoder.decode(value, {stream: true});
-        
-        // Split by newline character which we added in backend
-        const items = buffer.split("\n");
-        
-        // Keep the last incomplete item in buffer
-        buffer = items.pop() || "";
-        
-        // Add complete items as list items
-        items.forEach(item => {
-          if(item.trim()) {
-            const li = document.createElement("li");
-            li.textContent = item.trim();
-            analysisList.appendChild(li);
-          }
-        });
-        
+      });
+
+      // Set timer to auto-close after 2 minutes when mouse leaves
+      sidePanel.addEventListener("mouseleave", () => {
+        if (autoCloseTimer) {
+          clearTimeout(autoCloseTimer);
+        }
+        autoCloseTimer = setTimeout(() => {
+          sidePanel.classList.remove("visible");
+          box.classList.remove("panel-open");
+          autoCloseTimer = null;
+        }, 120000); // 2 minutes
+      });
+    });
+
+    function startStreamingAnalysis(res) {
+      fetch("http://127.0.0.1:8000/analyze", {
+        method: "POST",
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          rows: res.data,
+          question: document.getElementById("q").value
+        })
+
+      }).then(r => {
+        const reader = r.body.getReader();
+        const decoder = new TextDecoder();
+        const analysisList = document.getElementById("analysis");
+        const analysisContainer = document.getElementById("analysisContainer");
+
+        analysisList.innerHTML = "";
+        analysisContainer.style.display = "block";
+
+        let buffer = "";
+        let lineCount = 0;
+        const MAX_LINES = 4;
+
+        function read() {
+          reader.read().then(({ done, value }) => {
+            if (done) {
+              // Add any remaining content in buffer as final item
+              if (buffer.trim() && lineCount < MAX_LINES) {
+                const li = document.createElement("li");
+                li.textContent = buffer.trim();
+                analysisList.appendChild(li);
+              }
+              return;
+            }
+
+            // Decode and add to buffer
+            buffer += decoder.decode(value, { stream: true });
+
+            // Split by newline character which we added in backend
+            const items = buffer.split("\n");
+
+            // Keep the last incomplete item in buffer
+            buffer = items.pop() || "";
+
+            // Add complete items as list items (max 4 lines)
+            items.forEach(item => {
+              if (item.trim() && lineCount < MAX_LINES) {
+                const li = document.createElement("li");
+                li.textContent = item.trim();
+                analysisList.appendChild(li);
+                lineCount++;
+              }
+            });
+
+            read();
+          });
+        }
         read();
+      }).catch(error => {
+        console.error("Error fetching analysis:", error);
+        const analysisList = document.getElementById("analysis");
+        const li = document.createElement("li");
+        li.textContent = "Error loading analysis. Please check console for details.";
+        analysisList.appendChild(li);
       });
     }
-    read();
-  }).catch(error => {
-    console.error("Error fetching analysis:", error);
-    const analysisList = document.getElementById("analysis");
-    const li = document.createElement("li");
-    li.textContent = "Error loading analysis. Please check console for details.";
-    analysisList.appendChild(li);
-  });
-}
 
-function fill(text){
-  document.getElementById("q").value = text;
-}
-
-function clearData(){
-  document.getElementById("output").innerHTML = "";
-  if(chart) {
-    chart.destroy();
-    chart = null;
-  }
-  document.getElementById("analysis").innerHTML = "";
-  document.getElementById("analysisContainer").style.display = "none";
-  document.getElementById("q").value = "";
-}
-
-function ask(){
-  fetch("http://127.0.0.1:8000/ask",{
-    method:"POST",
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({prompt:document.getElementById("q").value})
-  })
-  .then(res => res.json())
-  .then(res => {
-    renderTable(res.data);
-    drawChart(res.data);
-    startStreamingAnalysis(res);
-  })
-}
-
-
-function renderTable(rows){
-  if(!rows || rows.length === 0) return;
-
-  let html = "<table><tr>";
-  Object.keys(rows[0]).forEach(c => html += "<th>"+c+"</th>");
-  html += "</tr>";
-
-  rows.forEach(r => {
-    html += "<tr>";
-    Object.values(r).forEach(v => html += "<td>"+v+"</td>");
-    html += "</tr>";
-  });
-
-  html += "</table>";
-  document.getElementById("output").innerHTML = html;
-}
-
-
-function drawChart(rows){
-  if(!rows || rows.length === 0) return;
-
-  let q = document.getElementById("q").value.toLowerCase();
-  const keys = Object.keys(rows[0]);
-
-  const metricPriority = [
-    q.includes("throughput") && "throughput",
-    q.includes("error") && "error_pct",
-    q.includes("p99") && "p99",
-    q.includes("p95") && "p95",
-    q.includes("p90") && "p90",
-    (q.includes("avg") || q.includes("average") || q.includes("response")) && "avg_rt",
-  ].filter(Boolean);
-
-  let metricKey = metricPriority.find(k => keys.includes(k));
-
-  if(!metricKey){
-    metricKey = keys.find(k => typeof rows[0][k] === "number" && !k.includes("id"));
-  }
-
-  if(!metricKey) return;
-
-  let labelKey = keys.find(k => k.includes("transaction")) || keys[0];
-
-  let labels = rows.map(r => r[labelKey]);
-  let values = rows.map(r => Number(r[metricKey]));
-
-  if(chart) chart.destroy();
-
-  let chartType = document.getElementById("chartType").value;
-  if(chartType === "auto"){
-    chartType = q.includes("trend") ? "line" : "bar";
-  }
-
-  chart = new Chart(document.getElementById("chart"), {
-    type: chartType,
-    data: {
-      labels,
-      datasets: [{
-        label: metricKey,
-        data: values,
-        borderWidth: 2
-      }]
+    function fill(text) {
+      document.getElementById("q").value = text;
     }
-  });
-}
 
-function togglePanel(){
-  let p = document.getElementById("sidePanel");
-  p.classList.toggle("visible");
-}
+    function clearData() {
+      document.getElementById("output").innerHTML = "";
+      if (chart) {
+        chart.destroy();
+        chart = null;
+      }
+      document.getElementById("analysis").innerHTML = "";
+      document.getElementById("analysisContainer").style.display = "none";
+      document.getElementById("q").value = "";
+    }
 
-</script>
+    function ask() {
+      fetch("http://127.0.0.1:8000/ask", {
+        method: "POST",
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: document.getElementById("q").value })
+      })
+        .then(res => res.json())
+        .then(res => {
+          renderTable(res.data);
+          drawChart(res.data);
+          startStreamingAnalysis(res);
+        })
+    }
+
+
+    function renderTable(rows) {
+      if (!rows || rows.length === 0) return;
+
+      let html = "<table><tr>";
+      Object.keys(rows[0]).forEach(c => html += "<th>" + c + "</th>");
+      html += "</tr>";
+
+      rows.forEach(r => {
+        html += "<tr>";
+        Object.values(r).forEach(v => html += "<td>" + v + "</td>");
+        html += "</tr>";
+      });
+
+      html += "</table>";
+      document.getElementById("output").innerHTML = html;
+    }
+
+
+    function drawChart(rows) {
+      if (!rows || rows.length === 0) return;
+
+      let q = document.getElementById("q").value.toLowerCase();
+      const keys = Object.keys(rows[0]);
+
+      const metricPriority = [
+        q.includes("throughput") && "throughput",
+        q.includes("error") && "error_pct",
+        q.includes("p99") && "p99",
+        q.includes("p95") && "p95",
+        q.includes("p90") && "p90",
+        (q.includes("avg") || q.includes("average") || q.includes("response")) && "avg_rt",
+      ].filter(Boolean);
+
+      let metricKey = metricPriority.find(k => keys.includes(k));
+
+      if (!metricKey) {
+        metricKey = keys.find(k => typeof rows[0][k] === "number" && !k.includes("id"));
+      }
+
+      if (!metricKey) return;
+
+      let labelKey = keys.find(k => k.includes("transaction")) || keys[0];
+
+      let labels = rows.map(r => r[labelKey]);
+      let values = rows.map(r => Number(r[metricKey]));
+
+      if (chart) chart.destroy();
+
+      let chartType = document.getElementById("chartType").value;
+      if (chartType === "auto") {
+        chartType = q.includes("trend") ? "line" : "bar";
+      }
+
+      chart = new Chart(document.getElementById("chart"), {
+        type: chartType,
+        data: {
+          labels,
+          datasets: [{
+            label: metricKey,
+            data: values,
+            borderWidth: 2
+          }]
+        }
+      });
+    }
+
+    function togglePanel() {
+      let p = document.getElementById("sidePanel");
+      p.classList.toggle("visible");
+    }
+
+  </script>
 
 </body>
+
 </html>

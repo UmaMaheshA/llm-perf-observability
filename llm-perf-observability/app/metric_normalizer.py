@@ -1,21 +1,14 @@
-def normalize_metrics(dsl):
-    """
-    Normalize metric names only.
-    DO NOT change intent / routing here.
-    """
+from typing import Dict, Any
 
-    fixed = []
-    for m in dsl.get("metrics", []):
-        if m in ["error","errorpercentage","error_percent","error_pct"]:
-            fixed.append("error_pct")
-        elif m in ["avg","average","avg_rt","avg_response_time","response"]:
-            fixed.append("avg_rt")
-        elif m in ["p90","p95","p99"]:
-            fixed.append(m)
-        elif m in ["throughput","tps"]:
-            fixed.append("throughput")
-        else:
-            fixed.append(m)
-
-    dsl["metrics"] = fixed
+def normalize_metrics(dsl: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Ensure the DSL has a valid structure and normalized metrics.
+    """
+    if "metrics" not in dsl:
+        dsl["metrics"] = []
+    
+    # Ensure metrics is a list
+    if isinstance(dsl["metrics"], str):
+        dsl["metrics"] = [dsl["metrics"]]
+        
     return dsl

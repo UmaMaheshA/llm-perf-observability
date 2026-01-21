@@ -1,13 +1,18 @@
 from app.sql_agent import detect_intent
 
 FULL_TRIGGERS = [
-    "last run details",
+    "run details",
+    "test run details",
     "full report",
     "complete report",
     "complete results",
     "full results",
     "entire run",
-    "all results"
+    "all results",
+    "all details",
+    "all metrics",
+    "full table",
+    "complete table"
 ]
 
 def ask_llm(question: str):
